@@ -1,0 +1,7 @@
+python~=3.13.18
+jupyterlab~=4.7.0
+ipykernel~=7.4.0
+aiapy~=0.12.1
+matplotlib~=3.10.9
+scikit-image~=0.26.0
+sunpy=8.0.1
