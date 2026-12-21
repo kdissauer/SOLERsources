@@ -39,13 +39,14 @@ def linear_indices_to_coords_unravel(indices, width, height):
 ##################################################################################
 # main program
 
-def flare_detection(event, wave, fl_tm, en_tm, outpath, data_path, path_sat_maps):
+def flare_detection(event, wave, fl_tm, en_tm, fl_thr, outpath, data_path, path_sat_maps):
 
     fl_tm=Time(fl_tm)
     en_tm=Time(en_tm)
     
     print(fl_tm)
     print(en_tm)
+    print(fl_thr)
     
     str_wave = str(wave).strip()
     
@@ -119,7 +120,7 @@ def flare_detection(event, wave, fl_tm, en_tm, outpath, data_path, path_sat_maps
     
         #  define threshold
         med = np.nanmedian(smap.data.astype(float))
-        flare_thresh = med * 8.0  # (Kazachenko+2017, Qiu+2002)
+        flare_thresh = med * fl_thr  # following (Kazachenko+2017, Qiu+2002)
      
         # select flare pixels
         flare_pixel, flare_count = select_flare_pixel(smap, flare_thresh)

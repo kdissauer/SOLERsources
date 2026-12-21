@@ -54,6 +54,7 @@ len_x_flare=300
 len_y_flare=150
 flare_wave=1600
 flare_cadence=1
+fl_thr = 8.0  # (Kazachenko+2017, Qiu+2002)
 
 # flare start and end time (e.g. get from GOES flare catalog) 
 fl_st_tm='2024-05-09T17:23:00.000'
@@ -68,7 +69,7 @@ flare_map_array(event, flare_wave, outpath_flare / "maps", outpath_flare)
 #correct for image saturation
 flare_saturation_correction(event, flare_wave, outpath_flare / "maps", outpath_flare)
 #flare ribbon detection
-flare_detection(event, flare_wave, fl_st_tm, fl_en_tm, outpath_flare, outpath_flare / "maps", outpath_flare / "saturation_corrected_maps")
+flare_detection(event, flare_wave, fl_st_tm, fl_en_tm, fl_thr, outpath_flare, outpath_flare / "maps", outpath_flare / "saturation_corrected_maps")
 
 #############################################################################################
 #combine flare ribbon, coronal dimming and filment masks

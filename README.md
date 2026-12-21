@@ -3,16 +3,53 @@ This code suite includes Python code to detect and analyze coronal dimmings (bas
 Example Data can be found here: https://drive.google.com/drive/folders/10mBDcqnR-L61Pv91iwIcbS01wLKeC1i_?usp=share_link 
 
 ## Setup
-SOLERsources requires a Python installation of 3.13 or newer. 
 
-Further, required packages are
+- Notebook: `./SOLERsources/SOLERsources_demo.ipynb`
+- Conda environment name: `SOLERsources`
+- Environment files: `SOLERsources_demo.environment.yml`
+ `requirements.txt`
 
-* jupyter 1.1.1 
-* numpy 2.1.3
-* astropy 7.0.0
-* sunpy 7.0.3 
-* aiapy 0.10.2 or newer
+### Requirements (direct packages)
+
+| Package | Version | Installed with |
+|---|---|---|
+| `python` | 3.13.18 | conda |
+| `jupyter` | 1.1.1 | conda |
+| `aiapy` | 0.12.1 | conda |
+| `ipykernel` | 7.4.0 | conda |
+| `matplotlib` | 3.10.9 | conda |
+| `scikit-image` | 0.26.0 | conda |
+| `sunpy` | 8.0.1 | conda |
+
+
+### Install the environment via conda
+
+```bash
+cd ./path_to_the_demo_folder/
+conda env create -f "SOLERsources_demo.environment.yml"
+conda activate SOLERsources
+```
+
+All packages come from conda-forge; no `pip:` subsection is needed.
+
+If an environment with that name already exists, choose another name with
+`conda env create -f "SOLERsources_demo.environment.yml" -n <new-name>`,
+or remove it with
+`conda env remove -n SOLERsources`.
+
+To make the environment selectable in Jupyter:
+
+```bash
+python -m ipykernel install --user --name SOLERsources --display-name "SOLERsources"
+```
   
 ## Demo Program
 
 To demonstrate the functionality of the tool a Demo Jupyter Notebook (SOLERsources_demo.ipynb) is included, which calls the functions in the correct order.
+
+To run the notebook use
+```bash
+jupyter lab SOLERsources_demo.ipynb
+```
+
+**Select kernel** `SOLERsources' in the top-right corner of the jupyter notebook (or go to Kernel > Change Kernel).

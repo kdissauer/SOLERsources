@@ -11,13 +11,13 @@ from check_quality import check_quality
 #from sunpy.map.maputils import all_coordinates_from_map, coordinate_is_on_solar_disk
 #from sunpy.physics.differential_rotation import differential_rotate
 #from sunpy.coordinates import propagate_with_solar_surface
-from aiapy.calibrate import register, update_pointing
-from aiapy.calibrate.utils import get_pointing_table
+from aiapy.calibrate import register, update_pointing, correct_degradation
+from aiapy.calibrate.utils import get_pointing_table, get_correction_table
 from pathlib import Path
 
 ######################################################################################
 # read an SDO/AIA fits file and perform preprocessing equivalent to IDL aia_prep
-def read_aia_map(filename):
+def read_aia_map(filename, correction_table):
 
     m = smap.Map(filename)
 
@@ -25,7 +25,10 @@ def read_aia_map(filename):
     # update pointing and register (resample to common plate scale & align centers)
     pointing_table = get_pointing_table("LMSAL", time_range=(m.date - 12 * u.h,m.date + 12 * u.h))
     m_updated_pointing = update_pointing(m, pointing_table=pointing_table)
-    m = register(m_updated_pointing)
+    m_registered = register(m_updated_pointing)
+    
+    #correct for image degradation
+    m = correct_degradation(m_registered, correction_table=correction_table)
 
     # normalize by exposure time
     if hasattr(m, "exposure_time"):
@@ -102,8 +105,11 @@ def flare_processing_aia(event, wave, cadence, aia_dir, outdir, dimension):
     hmi_file = outdir / f"{event}_hmi_vector_magnetic_field.fits"
     hmi_map = smap.Map(hmi_file)
     
+    #load correction table for image degradation
+    correction_table = get_correction_table(source="jsoc")
+    
     #use first map in SDO/AIA fits file series as base map
-    base = read_aia_map(files[0])
+    base = read_aia_map(files[0], correction_table)
     base = rebin_map(base, dimension, dimension)
     base = base.reproject_to(hmi_map.wcs)
     
@@ -119,7 +125,7 @@ def flare_processing_aia(event, wave, cadence, aia_dir, outdir, dimension):
     for i in range(start,end):
         f = files[i]
         print(f"Processing file {i+1}/{num}: {f}")
-        m = read_aia_map(f)
+        m = read_aia_map(f, correction_table)
         m = rebin_map(m, dimension, dimension)
         t_out=m.meta["t_obs"]
         m = drot_map(m, ref_map=base)  # differential rotate to base

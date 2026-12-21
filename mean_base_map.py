@@ -4,14 +4,14 @@
 import numpy as np
 import sunpy.map as smap
 #from sunpy.physics.differential_rotation import differential_rotate
-from aiapy.calibrate import register, update_pointing
-from aiapy.calibrate.utils import get_pointing_table
+from aiapy.calibrate import register, update_pointing, correct_degradation
+from aiapy.calibrate.utils import get_pointing_table, get_correction_table
 from astropy import units as u
 import copy
 
 ##########################################################################################
 #support functions
-def read_aia_map(filename):
+def read_aia_map(filename, correction_table):
     """
     Read an AIA FITS file and perform preprocessing equivalent to IDL aia_prep.
     """
@@ -20,7 +20,10 @@ def read_aia_map(filename):
     # update pointing and register (resample to common plate scale & align centers)
     pointing_table = get_pointing_table("LMSAL", time_range=(m.date - 12 * u.h,m.date + 12 * u.h))
     m_updated_pointing = update_pointing(m, pointing_table=pointing_table)
-    m = register(m_updated_pointing)
+    m_registered = register(m_updated_pointing)
+    
+    #correct for image degradation
+    m = correct_degradation(m_registered, correction_table=correction_table)
 
     # normalize by exposure time
     if hasattr(m, "exposure_time"):
@@ -76,7 +79,8 @@ def mean_base_map(files, dimension, n_base, ref=None):
 
     # use first file as initial pre_base
     base_file = files[0]
-    pre_base = read_aia_map(base_file)
+    correction_table = get_correction_table(source="jsoc")
+    pre_base = read_aia_map(base_file, correction_table)
     pre_base = rebin_map(pre_base, dimension, dimension)
 
     # differential rotation to supplied ref (if applicable)
@@ -90,7 +94,7 @@ def mean_base_map(files, dimension, n_base, ref=None):
     # loop over remaining n_base−1 maps
     for m in range(1, n_base):
         fname = files[m]
-        pre_map = read_aia_map(fname)
+        pre_map = read_aia_map(fname, correction_table)
         pre_map = rebin_map(pre_map, dimension, dimension)
 
         # apply differential rotation, if ref is not supplied use pre_base

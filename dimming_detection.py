@@ -196,7 +196,7 @@ def dimming_detection(event, outdir, wave, dim_thresh, drange, x0, y0, len_x, le
 
     # panel 1: cumulative dimming mask
     ax1 = fig.add_subplot(1, 2, 1, projection=shmi_map)
-    norm = colors.Normalize(vmin=-100, vmax=100)
+    norm = colors.Normalize(vmin=-200, vmax=200)
     im1=shmi_map.plot(axes=ax1, norm=norm)
     shmi_map.draw_limb()
     ax1.set_title(f"Dimming region — {event}")
@@ -210,16 +210,32 @@ def dimming_detection(event, outdir, wave, dim_thresh, drange, x0, y0, len_x, le
         )
 
     # panel 2: dimming time map
-    ax2 = fig.add_subplot(1, 2, 2, projection=time_map)
+    #ax2 = fig.add_subplot(1, 2, 2, projection=time_map)
     # choose a colormap similar to IDL table 33
+    #norm = colors.Normalize(vmin=0.0, vmax=t_min[-1])
+    #im2 = time_map.plot(
+    #    axes=ax2,
+    #    cmap="jet",
+    #    norm=norm
+    #)
+    #time_map.draw_limb()
+    #ax2.set_title("Dimming time [min since ref frame]")
+
+    # panel 2: dimming time map
+    ax2 = fig.add_subplot(1, 2, 2, projection=shmi_map)
+    # choose a colormap similar to IDL table 33
+    norm_hmi = colors.Normalize(vmin=-200, vmax=200)
     norm = colors.Normalize(vmin=0.0, vmax=t_min[-1])
+    im1=shmi_map.plot(axes=ax2, norm=norm_hmi)
+    shmi_map.draw_limb()
     im2 = time_map.plot(
         axes=ax2,
         cmap="jet",
-        norm=norm
-    )
+        norm=norm,
+        alpha=0.6,
+        )
     time_map.draw_limb()
-    ax2.set_title("Dimming time [min since ref frame]")
+    ax2.set_title("Dimming time [min since ref. frame]")
 
     cbar = plt.colorbar(im2, ax=ax2, orientation="vertical", pad=0.05)
     cbar.set_label("Dimming time [min] since ref. frame")

@@ -14,6 +14,7 @@ import os
 from scipy.interpolate import interp1d
 from astropy.time import Time
 from pathlib import Path
+import sunpy.visualization.colormaps
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
@@ -190,7 +191,8 @@ def flare_saturation_correction(event, wave, data_path, outpath):
                 corrected_map = Map(data, smap.meta)
                 
                 # plot original map (testing)
-                cmap = plt.get_cmap("sdoaia{str_wave}")
+                #cmap = plt.get_cmap("sdoaia{str_wave}")
+                cmap = plt.colormaps[f"sdoaia{str_wave}"]
                 fig = plt.figure(figsize=(12, 8))
                 ax0 = fig.add_subplot(1, 2, 1, projection=smap)
                 norm = colors.Normalize(vmin=10, vmax=1000)
