@@ -49,7 +49,7 @@ To demonstrate the functionality of the tool a Demo Jupyter Notebook (SOLERsourc
 
 To run the notebook use
 ```bash
-jupyter lab SOLERsources_demo.ipynb
+jupyter notebook SOLERsources_demo.ipynb
 ```
 
 **Select kernel** `SOLERsources' in the top-right corner of the jupyter notebook (or go to Kernel > Change Kernel).
