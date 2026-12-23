@@ -42,6 +42,9 @@ To make the environment selectable in Jupyter:
 ```bash
 python -m ipykernel install --user --name SOLERsources --display-name "SOLERsources"
 ```
+### Install using requirements.txt
+
+Installation of all packages with correct version can be done using the requirements.txt file using the pip install -r requirements.txt in the terminal. NOTE: it is recommended to run SOLERwave in its own virtual environment to avoid conflicts with other packages/package version.
   
 ## Demo Program
 
