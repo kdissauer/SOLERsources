@@ -9,10 +9,10 @@ channels:
   - conda-forge
   - nodefaults
 dependencies:
-  - python=3.13.18
-  - jupyter=1.1.1
-  - ipykernel=7.4.0
-  - aiapy=0.12.1
-  - matplotlib=3.10.9
-  - scikit-image=0.26.0
-  - sunpy=8.0.1
+  - python=3.13.*
+  - jupyter=1.*
+  - ipykernel=7.*
+  - aiapy=0.12.* # pre-1.0: locked to 0.12.x only
+  - matplotlib=3.*
+  - scikit-image=0.26.* # pre-1.0: locked to 0.26.x only
+  - sunpy=8.*
